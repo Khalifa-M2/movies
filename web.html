@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        header {
+            background-color: #4a90e2;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        header img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        header img:hover {
+            transform: scale(1.1);
+        }
+
+        header h1 { margin: 10px 0 5px 0; }
+        header p { margin: 0; font-style: italic; }
+
+        nav { margin-top: 20px; }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #ffeb3b; }
+
+        section { padding: 60px 20px; text-align: center; }
+
+        #projects {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* ====== Project Cards with Yellow Shadow ====== */
+        .project-card {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 12px 25px rgba(255, 215, 0, 0.3); /* yellow shadow */
+            width: 240px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(255, 215, 0, 0.5); /* stronger yellow on hover */
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .project-card button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .edit-btn { background-color: #ff9800; color: white; }
+        .delete-btn { background-color: #f44336; color: white; }
+
+        /* ====== Rating Stars ====== */
+        .rating { margin: 10px 0; font-size: 20px; }
+        .rating .star { cursor: pointer; color: #ccc; transition: color 0.3s; }
+        .rating .star.filled { color: #ffca08; }
+
+        /* ====== CRUD Form with Yellow Shadow ====== */
+        #project-form {
+            margin: 40px auto;
+            max-width: 450px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 12px 25px rgba(255, 215, 0, 0.3);
+            transition: box-shadow 0.3s;
+        }
+
+        #project-form input,
+        #project-form textarea {
+            display: block;
+            width: 100%;
+            margin: 12px 0;
+            padding: 12px 15px;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            box-shadow: inset 0 2px 5px rgba(255, 215, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        #project-form input:focus,
+        #project-form textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+        }
+
+        #project-form button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 12px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        #project-form button:hover {
+            background-color: #357ab7;
+            transform: translateY(-2px);
+        }
+
+        #ads {
+            background-color: #e0e0e0;
+            padding: 40px 20px;
+            margin: 40px 0;
+            border-radius: 15px;
+            box-shadow: 0 2px 5px rgba(255, 215, 0, 0.3);
+        }
+
+        #ads h2 { margin-bottom: 20px; }
+        #ads .ad-placeholder {
+            background-color: #ccc;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #555;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 24px;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        footer .social-icons a:hover {
+            color: #FFD700;
+            transform: scale(1.2);
+        }
+
+        footer p { margin-top: 15px; font-size: 14px; }
+
+        /* ====== Modern Contact Form ====== */
+        .modern-contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+            text-align: left;
+        }
+
+        .form-group { position: relative; margin-bottom: 25px; }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            outline: none;
+            transition: all 0.3s;
+            font-size: 16px;
+            box-shadow: inset 0 2px 5px rgba(255, 215, 0, 0.2);
+        }
+
+        .form-group label {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            color: #999;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #FFD700;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+            background: #fff;
+        }
+
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 10px;
+            font-size: 12px;
+            color: #FFD700;
+            background: #fff;
+            padding: 0 5px;
+        }
+
+        .modern-contact-form button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background-color: #4a90e2;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+         
+        .modern-contact-form button:hover {
+            background-color: #357ab7;
+        }
+         /* ====== footer css ====== */
+         footer {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+footer .social-icons {
+    margin-bottom: 10px;
+}
+
+footer .social-icons a {
+    color: #fff;
+    font-size: 24px;
+    margin: 0 10px;
+    display: inline-block;
+    transition: transform 0.3s, color 0.3s;
+}
+
+footer .social-icons a:hover {
+    color: #f1c40f; /* Yellow hover effect */
+    transform: scale(1.2);
+}
+
+footer p {
+    font-size: 14px;
+    margin-top: 10px;
+    color: #aaa;
+}
+
+</style>
+</head>
+<body>
+<header>
+    <img src="amil.webp" alt="My Photo">
+    <h1>khalifa_m2</h1>
+    <p>Web Developer & Designer</p>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#ads">Ads</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am a passionate web developer who loves creating interactive and modern websites. Here you can see some of my work and contact me for collaboration.</p>
+</section>
+
+<section id="project-form-section">
+    <h2>Add / Edit Project</h2>
+    <form id="project-form">
+        <input type="text" id="title" placeholder="Project Title" required>
+        <input type="text" id="image" placeholder="Image URL" required>
+        <input type="url" id="github" placeholder="GitHub Repo URL (optional)">
+        <input type="email" id="project-email" placeholder="Contact Email (optional)">
+        <textarea id="description" placeholder="Short Description" required></textarea>
+        <button type="submit">Add Project</button>
+    </form>
+</section>
+
+
+
+
+
+<section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contact-form" class="modern-contact-form">
+        <div class="form-group">
+            <input type="text" id="contact-name" placeholder=" " required>
+            <label for="contact-name">Your Name</label>
+        </div>
+        <div class="form-group">
+            <input type="email" id="contact-email" placeholder=" " required>
+            <label for="contact-email">Your Email</label>
+        </div>
+        <div class="form-group">
+            <textarea id="contact-message" rows="5" placeholder=" " required></textarea>
+            <label for="contact-message">Your Message</label>
+        </div>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer> 
+    <div class="social-icons">
+        <a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/khalifa_m2" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://instagram.com/niyon_sab" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com/YOUR_USERNAME" target="_blank"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p>&copy; 2025 khalifa_m2. All rights reserved.</p>
+</footer>
+
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault(); alert('Thank you! Your message has been sent.'); this.reset();
+});
+
+let projects = JSON.parse(localStorage.getItem('projects')) || [];
+let editIndex = -1;
+
+function renderProjects() {
+    const container = document.getElementById('projects');
+    container.innerHTML = '<h2>My Projects</h2>';
+    projects.forEach((proj, index) => {
+        if(!proj.rating) proj.rating=0;
+        const card = document.createElement('div');
+        card.classList.add('project-card');
+        card.innerHTML=`
+            <img src="${proj.image}" alt="${proj.title}">
+            <h3>${proj.title}</h3>
+            <p>${proj.description}</p>
+            <div class="rating">
+                ${[1,2,3,4,5].map(i=>`<span class="star ${i<=proj.rating?'filled':''}" onclick="rateProject(${index},${i})">&#9733;</span>`).join('')}
+            </div>
+            <div style="margin-top:8px;">
+                ${proj.github||''?`<a href="${proj.github}" target="_blank" title="View on GitHub"><i class="fab fa-github" style="font-size:22px;"></i></a>`:`<a href="${getGithubProfile()}" target="_blank"><i class="fab fa-github" style="font-size:22px;"></i></a>`}
+                &nbsp;&nbsp;
+                ${(proj.email||getProfileEmail())?`<a href="mailto:${proj.email||getProfileEmail()}" title="Contact"><i class="fas fa-envelope" style="font-size:20px;"></i></a>`:''}
+            </div>
+            <button class="edit-btn" onclick="editProject(${index})">Edit</button>
+            <button class="delete-btn" onclick="deleteProject(${index})">Delete</button>
+        `;
+        container.appendChild(card);
+    });
+}
+
+document.getElementById('project-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const title = document.getElementById('title').value;
+    const image = document.getElementById('image').value;
+    const github = document.getElementById('github').value;
+    const email = document.getElementById('project-email').value;
+    const description = document.getElementById('description').value;
+    if(editIndex>=0){
+        projects[editIndex]={title,image,github,email,description,rating:projects[editIndex].rating||0};
+        editIndex=-1;
+    } else { projects.push({title,image,github,email,description,rating:0}); }
+    localStorage.setItem('projects',JSON.stringify(projects));
+    this.reset();
+    renderProjects();
+});
+
+function editProject(index){
+    const proj = projects[index];
+    document.getElementById('title').value=proj.title;
+    document.getElementById('image').value=proj.image;
+    document.getElementById('github').value=proj.github||'';
+    document.getElementById('project-email').value=proj.email||'';
+    document.getElementById('description').value=proj.description;
+    editIndex=index;
+}
+
+document.getElementById('save-profile').addEventListener('click', function(){
+    const url = document.getElementById('profile-github').value.trim();
+    const email = document.getElementById('profile-email').value.trim();
+    if(url) localStorage.setItem('githubProfile',url); else localStorage.removeItem('githubProfile');
+    if(email) localStorage.setItem('profileEmail',email); else localStorage.removeItem('profileEmail');
+    alert('Profile settings saved.');
+    renderProjects();
+});
+
+function getGithubProfile(){ return localStorage.getItem('githubProfile')||'https://github.com'; }
+function getProfileEmail(){ return localStorage.getItem('profileEmail')||''; }
+
+document.addEventListener('DOMContentLoaded', function(){
+    const saved = localStorage.getItem('githubProfile');
+    if(saved) document.getElementById('profile-github').value=saved;
+    const savedEmail = localStorage.getItem('profileEmail');
+    if(savedEmail) document.getElementById('profile-email').value=savedEmail;
+});
+
+function deleteProject(index){
+    if(confirm('Are you sure you want to delete this project?')){
+        projects.splice(index,1);
+        localStorage.setItem('projects',JSON.stringify(projects));
+        renderProjects();
+    }
+}
+
+function rateProject(index,rating){
+    projects[index].rating=rating;
+    localStorage.setItem('projects',JSON.stringify(projects));
+    renderProjects();
+}
+
+renderProjects();
+</script>
+</body>
+</html>
